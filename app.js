@@ -1,3 +1,4 @@
+
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
 const message = document.getElementById("message");
@@ -40,8 +41,25 @@ function searchPokemon() {
 
 function displayPokemon(pokemon) {
 
+    // Get Pokemon type
+    const pokemonType = pokemon.types[0].type.name;
+
+    // Print Pokemon type
+    console.log(pokemonType);
+
+    // Default color
+    let color = "white";
+
+    // Set color according to Pokemon type
+    if (pokemonType === "water") {
+        color = "blue";
+    }
+    else if (pokemonType === "fire") {
+        color = "orange";
+    }
+
     pokemonList.innerHTML = `
-        <div class="card">
+        <div class="card" style="background-color: ${color}">
 
             <h2>${pokemon.name}</h2>
 
@@ -54,7 +72,7 @@ function displayPokemon(pokemon) {
 
             <p>Weight: ${pokemon.weight / 10} kg</p>
 
-            <p>Type: ${pokemon.types[0].type.name}</p>
+            <p>Type: ${pokemonType}</p>
 
         </div>
     `;
